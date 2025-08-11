@@ -8,11 +8,10 @@ import {
   Carousel,
   CarouselContent,
   CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
   type CarouselApi,
 } from "@/components/ui/carousel";
 import { useLove } from "@/context/LoveContext";
+import Autoplay from "embla-carousel-autoplay";
 
 const gifs = [
   {
@@ -42,6 +41,10 @@ export function RomanticGifs() {
   const [current, setCurrent] = React.useState(0);
   const { addLove } = useLove();
   const viewedOnce = React.useRef<Set<number>>(new Set());
+
+  const plugin = React.useRef(
+    Autoplay({ delay: 5000, stopOnInteraction: false })
+  );
 
   React.useEffect(() => {
     if (!api) {
@@ -77,7 +80,13 @@ export function RomanticGifs() {
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col items-center justify-center p-6">
-        <Carousel setApi={setApi} className="w-full max-w-xs sm:max-w-lg md:max-w-2xl">
+        <Carousel 
+            setApi={setApi}
+            plugins={[plugin.current]}
+            className="w-full max-w-xs sm:max-w-lg md:max-w-2xl"
+            onMouseEnter={plugin.current.stop}
+            onMouseLeave={plugin.current.reset}
+        >
           <CarouselContent>
             {gifs.map((gif, index) => (
               <CarouselItem key={index}>
@@ -98,8 +107,6 @@ export function RomanticGifs() {
               </CarouselItem>
             ))}
           </CarouselContent>
-          <CarouselPrevious className="hidden sm:flex" />
-          <CarouselNext className="hidden sm:flex" />
         </Carousel>
         <div className="py-2 text-center text-sm text-muted-foreground">
           Moment {current + 1} of {gifs.length}
