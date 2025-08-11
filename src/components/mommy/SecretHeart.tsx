@@ -12,14 +12,13 @@ export function SecretHeart() {
   const player = useRef<Tone.Player | null>(null);
 
   useEffect(() => {
-    // A real audio file would be at /public/audio/secret-message.mp3
-    // player.current = new Tone.Player("/audio/secret-message.mp3").toDestination();
+    player.current = new Tone.Player("/audio/secret-message.mp3").toDestination();
     return () => player.current?.dispose();
   }, []);
 
   const handleClick = async () => {
     await Tone.start();
-    // player.current?.start();
+    player.current?.start();
     toast({
       title: "Found me, Mommy? 😏",
       description: "Now come closer… I’m not done with you yet.",

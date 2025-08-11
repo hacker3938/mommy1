@@ -1,7 +1,8 @@
 
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import * as Tone from "tone";
 import { OpeningAnimation } from "@/components/mommy/OpeningAnimation";
 import { BackgroundHearts } from "@/components/mommy/AnimatedHeart";
 import { LoveLetter } from "@/components/mommy/LoveLetter";
@@ -9,27 +10,69 @@ import { ObsessionGame } from "@/components/mommy/ObsessionGame";
 import { SecretHeart } from "@/components/mommy/SecretHeart";
 import { FloatingCompliments } from "@/components/mommy/FloatingCompliments";
 import { TypingMessage } from "@/components/mommy/TypingMessage";
+import { PhotoGallery } from "@/components/mommy/PhotoGallery";
+import { Music, MusicOff } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 function MainContent() {
+  const [isPlaying, setIsPlaying] = useState(false);
+  const player = useRef<Tone.Player | null>(null);
+
+  useEffect(() => {
+    player.current = new Tone.Player({
+      url: "/audio/background-music.mp3",
+      loop: true,
+      volume: -10,
+    }).toDestination();
+    
+    // Autoplay when component mounts
+    const playMusic = async () => {
+      await Tone.start();
+      if (player.current?.state !== 'started') {
+        player.current?.start();
+        setIsPlaying(true);
+      }
+    };
+    playMusic();
+
+    return () => {
+      player.current?.dispose();
+    };
+  }, []);
+
+  const toggleMusic = () => {
+    if (player.current) {
+      if (isPlaying) {
+        player.current.stop();
+      } else {
+        player.current.start();
+      }
+      setIsPlaying(!isPlaying);
+    }
+  };
+
+
   return (
     <div className="relative min-h-screen bg-soft-gradient transition-colors duration-500">
       <BackgroundHearts />
       <div className="relative z-10 mx-auto max-w-7xl p-4 sm:p-6 lg:p-8">
 
-        <header className="my-12 text-center">
+        <header className="my-12 flex items-center justify-center">
           <h1 className="animate-fade-in text-5xl font-bold text-primary drop-shadow-lg md:text-7xl">
             Eternal Devotion
           </h1>
         </header>
 
-        <main className="flex flex-col gap-12">
-          <div className="grid grid-cols-1 gap-8">
-            <div className="animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
-              <LoveLetter />
-            </div>
+        <main className="flex flex-col gap-16">
+          <div className="animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
+            <LoveLetter />
+          </div>
+          
+          <div className="animate-fade-in-up" style={{ animationDelay: '0.6s' }}>
+            <PhotoGallery />
           </div>
 
-          <div className="animate-fade-in-up" style={{ animationDelay: '0.6s' }}>
+          <div className="animate-fade-in-up" style={{ animationDelay: '0.8s' }}>
             <ObsessionGame />
           </div>
         </main>
@@ -37,6 +80,17 @@ function MainContent() {
         <SecretHeart />
         <FloatingCompliments />
         <TypingMessage />
+        
+        <Button
+            variant="ghost"
+            size="icon"
+            onClick={toggleMusic}
+            className="fixed bottom-5 right-5 z-20 h-14 w-14 rounded-full"
+            aria-label={isPlaying ? "Pause music" : "Play music"}
+          >
+            {isPlaying ? <Music className="h-8 w-8 text-primary/80" /> : <MusicOff className="h-8 w-8 text-primary/80" />}
+          </Button>
+
       </div>
     </div>
   );

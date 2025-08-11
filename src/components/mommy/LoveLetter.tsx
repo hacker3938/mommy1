@@ -3,7 +3,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import * as Tone from "tone";
-import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Heart } from "lucide-react";
 
@@ -20,8 +20,7 @@ export function LoveLetter() {
   const player = useRef<Tone.Player | null>(null);
 
   useEffect(() => {
-    // A real audio file would be placed in /public/audio/pop.mp3
-    // player.current = new Tone.Player("/audio/pop.mp3").toDestination();
+    player.current = new Tone.Player("/audio/pop.mp3").toDestination();
     return () => player.current?.dispose();
   }, []);
 
@@ -29,7 +28,7 @@ export function LoveLetter() {
     if (currentPage < pages.length - 1 && !isAnimating) {
         setIsAnimating(true);
         await Tone.start();
-        // player.current?.start();
+        player.current?.start();
         
         setTimeout(() => {
             setCurrentPage((p) => p + 1);
@@ -40,13 +39,16 @@ export function LoveLetter() {
 
   return (
     <Card className={`flex flex-col justify-between bg-card/70 backdrop-blur-sm h-full ${isAnimating ? 'animate-heart-pop' : ''}`}>
-      <CardContent className="p-6">
+      <CardHeader>
+        <CardTitle className="text-3xl md:text-5xl text-center text-primary">A Love Letter For You</CardTitle>
+      </CardHeader>
+      <CardContent className="p-6 text-center">
         <p className="text-2xl font-body leading-relaxed text-balance text-card-foreground">
           {pages[currentPage]}
         </p>
       </CardContent>
       {currentPage < pages.length - 1 && (
-        <CardFooter>
+        <CardFooter className="justify-center">
           <Button onClick={revealNextPage} disabled={isAnimating}>
             <Heart className="mr-2 h-4 w-4" /> Tap to Reveal
           </Button>

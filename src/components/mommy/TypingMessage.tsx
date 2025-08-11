@@ -39,8 +39,14 @@ export function TypingMessage() {
         return () => clearTimeout(timeoutId);
     };
 
-    const clear = randomInterval();
-    return clear;
+    // Show first message after a delay
+    const initialTimeout = setTimeout(showMessage, 10000);
+    const clearRandomInterval = randomInterval();
+    
+    return () => {
+        clearTimeout(initialTimeout);
+        clearRandomInterval();
+    };
 
   }, []);
 
@@ -49,7 +55,7 @@ export function TypingMessage() {
   }
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 animate-fade-in-up">
+    <div className="fixed bottom-24 right-5 z-50 animate-fade-in-up">
         <div className="bg-card shadow-lg rounded-lg p-3 max-w-[250px] border">
             <p className="font-body italic text-muted-foreground text-xs mb-1">
               {isTyping ? "typing..." : "just now"}

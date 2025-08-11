@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState, useRef, useMemo } from "react";
+import { useEffect, useState, useRef } from "react";
 import * as Tone from "tone";
 import { Heart } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -15,7 +15,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-import { Card } from "@/components/ui/card";
+import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 
 const reasons = [
   "Because you make me want to be better without ever asking, Mommy.",
@@ -59,8 +59,7 @@ export function ObsessionGame() {
   const player = useRef<Tone.Player | null>(null);
 
   useEffect(() => {
-    // A real audio file would be at /public/audio/kiss.mp3
-    // player.current = new Tone.Player("/audio/kiss.mp3").toDestination();
+    player.current = new Tone.Player("/audio/kiss.mp3").toDestination();
     return () => player.current?.dispose();
   }, []);
 
@@ -80,7 +79,7 @@ export function ObsessionGame() {
     if (!heart || heart.clicked) return;
     
     await Tone.start();
-    // player.current?.start();
+    player.current?.start();
 
     const newHearts = hearts.map((h) =>
       h.id === id ? { ...h, clicked: true } : h
@@ -93,34 +92,38 @@ export function ObsessionGame() {
   };
 
   return (
-    <div>
-      <h2 className="text-3xl md:text-5xl text-center mb-8 text-primary">
-        Reasons I’m Obsessed With You
-      </h2>
-      <TooltipProvider delayDuration={100}>
-        <Card className="relative h-[500px] w-full max-w-4xl mx-auto bg-card/70 backdrop-blur-sm p-4 overflow-hidden">
-          {hearts.map((heart, i) => (
-            <Tooltip key={heart.id}>
-              <TooltipTrigger asChild>
-                <button
-                  onClick={() => handleClick(heart.id)}
-                  className={cn(
-                    "absolute transition-all duration-500 animate-fade-in",
-                    heart.clicked ? "opacity-0 scale-0 pointer-events-none" : "opacity-100 scale-100"
-                  )}
-                  style={{ top: heart.top, left: heart.left, animationDelay: heart.delay }}
-                  aria-label="Clickable heart"
-                >
-                  <Heart className="w-10 h-10 text-primary/80 fill-primary/60 hover:scale-125 hover:fill-primary transition-transform duration-200" />
-                </button>
-              </TooltipTrigger>
-              <TooltipContent>
-                <p className="font-body">{reasons[i]}</p>
-              </TooltipContent>
-            </Tooltip>
-          ))}
-        </Card>
-      </TooltipProvider>
+    <Card className="bg-card/70 backdrop-blur-sm">
+      <CardHeader>
+        <CardTitle className="text-3xl md:text-5xl text-center text-primary">
+          Reasons I’m Obsessed With You
+        </CardTitle>
+      </CardHeader>
+      <CardContent>
+        <TooltipProvider delayDuration={100}>
+          <div className="relative h-[500px] w-full max-w-4xl mx-auto p-4 overflow-hidden">
+            {hearts.map((heart, i) => (
+              <Tooltip key={heart.id}>
+                <TooltipTrigger asChild>
+                  <button
+                    onClick={() => handleClick(heart.id)}
+                    className={cn(
+                      "absolute transition-all duration-500 animate-fade-in",
+                      heart.clicked ? "opacity-0 scale-0 pointer-events-none" : "opacity-100 scale-100"
+                    )}
+                    style={{ top: heart.top, left: heart.left, animationDelay: heart.delay }}
+                    aria-label="Clickable heart"
+                  >
+                    <Heart className="w-10 h-10 text-primary/80 fill-primary/60 hover:scale-125 hover:fill-primary transition-transform duration-200" />
+                  </button>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p className="font-body">{reasons[i]}</p>
+                </TooltipContent>
+              </Tooltip>
+            ))}
+          </div>
+        </TooltipProvider>
+      </CardContent>
 
       <AlertDialog open={allClicked} onOpenChange={setAllClicked}>
         <AlertDialogContent>
@@ -135,6 +138,6 @@ export function ObsessionGame() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </div>
+    </Card>
   );
 }

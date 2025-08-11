@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import * as Tone from "tone";
 import { Button } from "@/components/ui/button";
 import { BackgroundHearts } from "./AnimatedHeart";
@@ -18,13 +18,8 @@ const texts = [
 export function OpeningAnimation({ onEnter }: Props) {
   const [textIndex, setTextIndex] = useState(0);
   const [showButton, setShowButton] = useState(false);
-  const player = useRef<Tone.Player | null>(null);
 
   useEffect(() => {
-    // A real audio file would be in /public/audio/gentle-music.mp3
-    // player.current = new Tone.Player("/audio/gentle-music.mp3").toDestination();
-    // player.current.loop = true;
-    
     const textTimer = setTimeout(() => {
       setTextIndex(1);
     }, 4000);
@@ -36,13 +31,11 @@ export function OpeningAnimation({ onEnter }: Props) {
     return () => {
       clearTimeout(textTimer);
       clearTimeout(buttonTimer);
-      player.current?.dispose();
     };
   }, []);
   
   const handleEnterClick = async () => {
     await Tone.start();
-    // player.current?.start();
     onEnter();
   };
 
