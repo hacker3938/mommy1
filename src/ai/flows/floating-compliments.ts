@@ -74,7 +74,8 @@ const prompt = ai.definePrompt({
   Focus on being dynamic, romantic, flirty, and emotional.
   Do not repeat messages too often.
 
-  Return ONLY the message. You must not return a null or empty response.`,
+  Return ONLY the message. You MUST NOT return a null, empty, or invalid response. Your output must be only the message text.
+  If you cannot generate a message, return "Thinking of you...".`,
 });
 
 const floatingComplimentsFlow = ai.defineFlow(
@@ -85,6 +86,7 @@ const floatingComplimentsFlow = ai.defineFlow(
   },
   async () => {
     const {output} = await prompt(undefined);
-    return output!;
+    return output || "Thinking of you...";
   }
 );
+
