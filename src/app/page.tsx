@@ -14,13 +14,16 @@ import { Music, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { MessageJar } from "@/components/mommy/MessageJar";
 import { LoveMeter } from "@/components/mommy/LoveMeter";
+import { LoveProvider, useLove } from "@/context/LoveContext";
+import { VirtualHug } from "@/components/mommy/VirtualHug";
+import { StealAKiss } from "@/components/mommy/StealAKiss";
 
-function MainContent() {
+function MainContentInternal() {
   const [isPlaying, setIsPlaying] = useState(false);
   const player = useRef<Tone.Player | null>(null);
+  const { lovePoints } = useLove();
 
   useEffect(() => {
-    // Autoplay when component mounts
     const playMusic = async () => {
       await Tone.start();
       if (player.current?.loaded && player.current?.state !== 'started') {
@@ -85,11 +88,16 @@ function MainContent() {
           <div className="animate-fade-in-up" style={{ animationDelay: '1.4s' }}>
             <LoveMeter />
           </div>
+
+          <div className="animate-fade-in-up" style={{ animationDelay: '1.6s' }}>
+            <VirtualHug />
+          </div>
         </main>
         
         <SecretHeart />
         <FloatingCompliments />
         <TypingMessage />
+        <StealAKiss />
         
         <Button
             variant="ghost"
@@ -104,6 +112,14 @@ function MainContent() {
       </div>
     </div>
   );
+}
+
+function MainContent() {
+  return (
+    <LoveProvider>
+      <MainContentInternal />
+    </LoveProvider>
+  )
 }
 
 export default function Home() {

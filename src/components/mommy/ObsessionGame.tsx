@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
+import { useLove } from "@/context/LoveContext";
 
 const reasons = [
   "Because your smile is addictive, Mommy.",
@@ -62,6 +63,7 @@ export function ObsessionGame() {
   const [revealedReason, setRevealedReason] = useState<string | null>(null);
   const [lastClickedId, setLastClickedId] = useState<number | null>(null);
   const player = useRef<Tone.Player | null>(null);
+  const { addLove } = useLove();
 
   useEffect(() => {
     player.current = new Tone.Player({
@@ -94,6 +96,7 @@ export function ObsessionGame() {
         player.current?.start();
     }
 
+    addLove(1); // Add love for each heart clicked
     setRevealedReason(reasons[id]);
     setLastClickedId(id);
 

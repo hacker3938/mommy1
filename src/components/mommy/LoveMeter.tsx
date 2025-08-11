@@ -2,63 +2,63 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
-import { Slider } from '../ui/slider';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '../ui/card';
+import { Progress } from '../ui/progress';
+import { useLove } from '@/context/LoveContext';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { cn } from '@/lib/utils';
 
 export function LoveMeter() {
-  const [sliderValue, setSliderValue] = useState(50);
-  const [isRevealed, setIsRevealed] = useState(false);
-  const [showFinalMessage, setShowFinalMessage] = useState(false);
+  const { lovePoints, totalPossibleLove } = useLove();
+  const [isComplete, setIsComplete] = useState(false);
+
+  const progress = (lovePoints / totalPossibleLove) * 100;
 
   useEffect(() => {
-    if (isRevealed) {
-      const timer = setTimeout(() => setSliderValue(100), 100);
-      const messageTimer = setTimeout(() => setShowFinalMessage(true), 1100); // 1s animation + delay
-      return () => {
-        clearTimeout(timer);
-        clearTimeout(messageTimer);
-      };
+    if (progress >= 100 && !isComplete) {
+      const timer = setTimeout(() => setIsComplete(true), 1000);
+      return () => clearTimeout(timer);
     }
-  }, [isRevealed]);
-
-  const handleSliderChange = (value: number[]) => {
-    if (!isRevealed) {
-      setSliderValue(value[0]);
-    }
-  };
-
-  const handleInteraction = () => {
-    if (!isRevealed) {
-      setIsRevealed(true);
-    }
-  };
+  }, [progress, isComplete]);
 
   return (
-    <Card className="bg-card/70 backdrop-blur-sm overflow-hidden">
-      <CardHeader>
-        <CardTitle className="text-3xl md:text-5xl text-center text-primary">
-          How much do you love me?
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="flex flex-col items-center gap-6 p-8">
-        <Slider
-          value={[sliderValue]}
-          onValueChange={handleSliderChange}
-          onPointerUp={handleInteraction}
-          onTouchEnd={handleInteraction}
-          max={100}
-          step={1}
-          className={cn('w-full max-w-md transition-all', isRevealed && 'pointer-events-none')}
-        />
-        <div className="h-10 text-center">
-            {showFinalMessage && (
-                 <p className="text-2xl font-body text-card-foreground animate-fade-in text-balance">
-                    Wrong answer, Mommy… it’s always 100% ❤️
-                 </p>
-            )}
-        </div>
-      </CardContent>
-    </Card>
+    <>
+      <Card className="bg-card/70 backdrop-blur-sm overflow-hidden">
+        <CardHeader>
+          <CardTitle className="text-3xl md:text-5xl text-center text-primary">
+            Our Love Progress
+          </CardTitle>
+          <CardDescription className="text-center font-body text-lg">
+            The more you explore, the more our love grows... ❤️
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-col items-center gap-4 p-8">
+            <Progress value={progress} className="h-4 w-full max-w-md" />
+            <p className="text-sm text-muted-foreground">{lovePoints} / {totalPossibleLove} Love Points</p>
+        </CardContent>
+      </Card>
+
+      <AlertDialog open={isComplete} onOpenChange={setIsComplete}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Our Love is at 100%!</AlertDialogTitle>
+            <AlertDialogDescription className="font-body text-xl text-foreground/90 py-4 text-balance">
+              You did it, Mommy. You explored every secret I left for you. This is just a small reminder of how much you mean to me. I love you, endlessly.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogAction onClick={() => setIsComplete(false)}>Close</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </>
   );
 }

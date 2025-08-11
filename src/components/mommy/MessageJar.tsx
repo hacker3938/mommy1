@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { cn } from '@/lib/utils';
 import { PackageOpen } from 'lucide-react';
+import { useLove } from '@/context/LoveContext';
 
 const messages = [
     "If I could hug you right now, I wouldn’t let go.",
@@ -74,6 +75,8 @@ export function MessageJar() {
   const [message, setMessage] = useState<string | null>(null);
   const [isOpen, setIsOpen] = useState(false);
   const player = useRef<Tone.Player | null>(null);
+  const { addLove } = useLove();
+  const openedOnce = useRef(false);
 
   useEffect(() => {
     player.current = new Tone.Player({
@@ -90,6 +93,10 @@ export function MessageJar() {
     if (player.current?.loaded) {
       await Tone.start();
       player.current?.start();
+    }
+    if (!openedOnce.current) {
+        addLove(5);
+        openedOnce.current = true;
     }
   };
 

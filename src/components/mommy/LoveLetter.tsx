@@ -6,6 +6,7 @@ import * as Tone from "tone";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Heart } from "lucide-react";
+import { useLove } from "@/context/LoveContext";
 
 const pages = [
   "You know you’re trouble, right? The kind of trouble I want every single day, Mommy…",
@@ -21,6 +22,7 @@ export function LoveLetter() {
   const [currentPage, setCurrentPage] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
   const player = useRef<Tone.Player | null>(null);
+  const { addLove } = useLove();
 
   useEffect(() => {
     player.current = new Tone.Player({
@@ -41,6 +43,7 @@ export function LoveLetter() {
         
         setTimeout(() => {
             setCurrentPage((p) => p + 1);
+            addLove(2); // Add love points for revealing a page
             setIsAnimating(false);
         }, 300);
     }

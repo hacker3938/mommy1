@@ -116,6 +116,15 @@ export default {
         'blink-caret': {
           'from, to': { borderColor: 'transparent' },
           '50%': { borderColor: 'hsl(var(--primary))' },
+        },
+        'shake': {
+          '0%, 100%': { transform: 'translateX(0)' },
+          '10%, 30%, 50%, 70%, 90%': { transform: 'translateX(-5px)' },
+          '20%, 40%, 60%, 80%': { transform: 'translateX(5px)' },
+        },
+        'burst': {
+            '0%': { transform: 'scale(0.5) rotate(var(--initial-rotate))', opacity: '1' },
+            '100%': { transform: 'scale(2.5) rotate(calc(var(--initial-rotate) + 45deg))', opacity: '0' },
         }
       },
       animation: {
@@ -129,6 +138,8 @@ export default {
         'glow': 'glow 2.5s ease-in-out infinite alternate',
         'heart-pop': 'heart-pop 0.5s ease-in-out',
         'typing': 'typing 2s steps(40, end), blink-caret .75s step-end infinite',
+        'shake': 'shake 0.5s ease-in-out',
+        'burst': 'burst 0.6s ease-out forwards',
       },
     },
   },

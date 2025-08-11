@@ -1,0 +1,44 @@
+
+"use client";
+
+import React, { createContext, useContext, useState, ReactNode } from 'react';
+
+// From all interactable components:
+// ObsessionGame: 30 hearts * 1 point = 30
+// LoveLetter: 6 pages * 2 points = 12
+// MessageJar: 1 click * 5 points = 5
+// SecretHeart: 1 click * 10 points = 10
+// StealAKiss: 1 click * 10 points = 10
+// VirtualHug: 1 click * 5 points = 5
+// Total = 72
+const TOTAL_POSSIBLE_LOVE = 72;
+
+interface LoveContextType {
+  lovePoints: number;
+  totalPossibleLove: number;
+  addLove: (points: number) => void;
+}
+
+const LoveContext = createContext<LoveContextType | undefined>(undefined);
+
+export const LoveProvider = ({ children }: { children: ReactNode }) => {
+  const [lovePoints, setLovePoints] = useState(0);
+
+  const addLove = (points: number) => {
+    setLovePoints(prevPoints => Math.min(prevPoints + points, TOTAL_POSSIBLE_LOVE));
+  };
+
+  return (
+    <LoveContext.Provider value={{ lovePoints, totalPossibleLove: TOTAL_POSSIBLE_LOVE, addLove }}>
+      {children}
+    </LoveContext.Provider>
+  );
+};
+
+export const useLove = () => {
+  const context = useContext(LoveContext);
+  if (context === undefined) {
+    throw new Error('useLove must be used within a LoveProvider');
+  }
+  return context;
+};

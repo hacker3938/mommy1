@@ -6,10 +6,13 @@ import * as Tone from "tone";
 import { useToast } from "@/hooks/use-toast";
 import { useEffect, useRef } from "react";
 import { Button } from "../ui/button";
+import { useLove } from "@/context/LoveContext";
 
 export function SecretHeart() {
   const { toast } = useToast();
   const player = useRef<Tone.Player | null>(null);
+  const { addLove } = useLove();
+  const clickedOnce = useRef(false);
 
   useEffect(() => {
     player.current = new Tone.Player("/audio/secret-message.mp3").toDestination();
@@ -26,6 +29,10 @@ export function SecretHeart() {
       description: "Now come closer… I’m not done with you yet.",
       duration: 5000,
     });
+    if (!clickedOnce.current) {
+      addLove(10);
+      clickedOnce.current = true;
+    }
   };
 
   return (
