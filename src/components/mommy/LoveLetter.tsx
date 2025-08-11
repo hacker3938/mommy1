@@ -20,15 +20,21 @@ export function LoveLetter() {
   const player = useRef<Tone.Player | null>(null);
 
   useEffect(() => {
-    player.current = new Tone.Player("/audio/pop.mp3").toDestination();
+    player.current = new Tone.Player({
+      url: "/audio/pop.mp3",
+      onload: () => console.log("Pop sound loaded."),
+    }).toDestination();
+    
     return () => player.current?.dispose();
   }, []);
 
   const revealNextPage = async () => {
     if (currentPage < pages.length - 1 && !isAnimating) {
         setIsAnimating(true);
-        await Tone.start();
-        player.current?.start();
+        if (player.current?.loaded) {
+            await Tone.start();
+            player.current?.start();
+        }
         
         setTimeout(() => {
             setCurrentPage((p) => p + 1);
