@@ -18,10 +18,18 @@ export function NameInStars() {
     const stars: {x: number, y: number, radius: number, alpha: number, twinkling: boolean, twinkleSpeed: number}[] = [];
     const numStars = 200;
 
+    // Get CSS variables for colors
+    const style = getComputedStyle(document.documentElement);
+    const primaryColor = `hsl(${style.getPropertyValue('--primary')})`;
+    const accentColor = `hsl(${style.getPropertyValue('--accent')})`;
+
+
     const setup = () => {
-      canvas.width = canvas.parentElement!.clientWidth;
+      if (!canvas.parentElement) return;
+      canvas.width = canvas.parentElement.clientWidth;
       canvas.height = 200;
 
+      stars.length = 0; // Clear existing stars on resize
       for (let i = 0; i < numStars; i++) {
         stars.push({
           x: Math.random() * canvas.width,
@@ -35,6 +43,7 @@ export function NameInStars() {
     };
     
     const draw = () => {
+        if(!ctx) return;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
     
         // Draw stars
@@ -51,7 +60,7 @@ export function NameInStars() {
             }
             ctx.beginPath();
             ctx.arc(star.x, star.y, star.radius, 0, 2 * Math.PI);
-            ctx.fillStyle = `rgba(255, 255, 255, ${star.alpha})`;
+            ctx.fillStyle = `hsla(${style.getPropertyValue('--primary')}, ${star.alpha * 0.7})`;
             ctx.fill();
         });
 
@@ -63,14 +72,14 @@ export function NameInStars() {
         
         // Create a gradient for the text fill
         const gradient = ctx.createLinearGradient(0, 0, canvas.width, 0);
-        gradient.addColorStop(0.3, 'rgba(255, 255, 255, 0.8)');
-        gradient.addColorStop(0.5, 'rgba(255, 255, 255, 1)');
-        gradient.addColorStop(0.7, 'rgba(255, 255, 255, 0.8)');
+        gradient.addColorStop(0.3, accentColor);
+        gradient.addColorStop(0.5, primaryColor);
+        gradient.addColorStop(0.7, accentColor);
         
         ctx.fillStyle = gradient;
         
         // Add a subtle shadow
-        ctx.shadowColor = 'rgba(255, 255, 255, 0.5)';
+        ctx.shadowColor = primaryColor;
         ctx.shadowBlur = 15;
 
         ctx.fillText(text, canvas.width / 2, canvas.height / 2);
