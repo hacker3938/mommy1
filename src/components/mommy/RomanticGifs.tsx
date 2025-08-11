@@ -15,7 +15,7 @@ import Autoplay from "embla-carousel-autoplay";
 
 const gifs = [
   {
-    src: "https://placehold.co/600x400.png",
+    src: "https://media.tenor.com/2M04d0y35gIAAAAd/hug.gif",
     hint: "love couple"
   },
   {
@@ -43,7 +43,7 @@ export function RomanticGifs() {
   const viewedOnce = React.useRef<Set<number>>(new Set());
 
   const plugin = React.useRef(
-    Autoplay({ delay: 5000, stopOnInteraction: false })
+    Autoplay({ delay: 5000, stopOnInteraction: true })
   );
 
   React.useEffect(() => {
@@ -100,6 +100,7 @@ export function RomanticGifs() {
                         height={400}
                         data-ai-hint={gif.hint}
                         className="w-full h-full object-cover"
+                        unoptimized
                       />
                     </CardContent>
                   </Card>
