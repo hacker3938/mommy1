@@ -10,8 +10,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['Alegreya', 'serif'],
-        headline: ['Belleza', 'sans-serif'],
+        body: ['var(--font-playfair-display)', 'serif'],
+        headline: ['var(--font-dancing-script)', 'cursive'],
       },
       colors: {
         background: 'hsl(var(--background))',

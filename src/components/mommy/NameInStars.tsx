@@ -57,7 +57,7 @@ export function NameInStars() {
 
         // Draw text
         const text = "Mommy";
-        ctx.font = `bold ${canvas.width > 600 ? '90px' : '60px'} Belleza, sans-serif`;
+        ctx.font = `bold ${canvas.width > 600 ? '90px' : '60px'} 'Dancing Script', cursive`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         
