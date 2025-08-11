@@ -51,7 +51,6 @@ const poemBuilderFlow = ai.defineFlow(
     name: 'poemBuilderFlow',
     inputSchema: PoemInputSchema,
     outputSchema: PoemOutputSchema,
-    model: googleAI.model('gemini-1.5-flash-latest'),
   },
   async (input) => {
     const {output} = await prompt(input);
