@@ -4,31 +4,31 @@
 
 @layer base {
   :root {
-    --background: 330 40% 98%; /* Very light pink */
-    --foreground: 330 15% 25%; /* Dark, muted mauve */
-    --card: 330 50% 95%; /* Soft pink */
-    --card-foreground: 330 15% 25%;
-    --popover: 330 50% 95%;
-    --popover-foreground: 330 15% 25%;
-    --primary: 335 85% 65%; /* Dusty Rose */
-    --primary-foreground: 330 40% 98%;
-    --secondary: 330 40% 92%; /* Lighter pink */
-    --secondary-foreground: 335 40% 30%;
-    --muted: 330 40% 92%;
-    --muted-foreground: 330 20% 45%;
-    --accent: 335 80% 85%; /* Lighter Dusty Rose */
-    --accent-foreground: 335 40% 30%;
+    --background: 345 60% 98%; /* Softest blush pink */
+    --foreground: 340 10% 25%; /* Deep, muted berry */
+    --card: 345 50% 95%; /* Light blush pink */
+    --card-foreground: 340 10% 25%;
+    --popover: 345 50% 95%;
+    --popover-foreground: 340 10% 25%;
+    --primary: 340 85% 60%; /* Passionate Dusty Rose */
+    --primary-foreground: 345 40% 98%;
+    --secondary: 345 40% 92%; /* Lighter blush */
+    --secondary-foreground: 340 40% 30%;
+    --muted: 345 40% 92%;
+    --muted-foreground: 340 20% 45%;
+    --accent: 340 80% 85%; /* Warmer, lighter rose */
+    --accent-foreground: 340 40% 30%;
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 98%;
-    --border: 330 30% 90%;
-    --input: 330 30% 92%;
-    --ring: 335 85% 65%;
+    --border: 345 30% 90%;
+    --input: 345 30% 92%;
+    --ring: 340 85% 60%;
     --radius: 0.8rem;
-    --chart-1: 335 85% 65%;
-    --chart-2: 330 60% 75%;
+    --chart-1: 340 85% 60%;
+    --chart-2: 345 60% 75%;
     --chart-3: 0 0% 78%;
-    --chart-4: 330 40% 88%;
-    --chart-5: 330 50% 82%;
+    --chart-4: 345 40% 88%;
+    --chart-5: 345 50% 82%;
   }
 }
 
