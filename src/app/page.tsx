@@ -19,7 +19,6 @@ import { VirtualHug } from "@/components/mommy/VirtualHug";
 import { StealAKiss } from "@/components/mommy/StealAKiss";
 import { OpenWhenLetters } from "@/components/mommy/OpenWhenLetters";
 import { NameInStars } from "@/components/mommy/NameInStars";
-import { TruthOrDare } from "@/components/mommy/TruthOrDare";
 import { LoveSoundboard } from "@/components/mommy/LoveSoundboard";
 import { WishingFountain } from "@/components/mommy/WishingFountain";
 
@@ -96,10 +95,6 @@ function MainContentInternal() {
 
           <div className="animate-fade-in-up" style={{ animationDelay: '1.0s' }}>
             <OpenWhenLetters />
-          </div>
-
-          <div className="animate-fade-in-up" style={{ animationDelay: '1.2s' }}>
-            <TruthOrDare />
           </div>
 
           <div className="animate-fade-in-up" style={{ animationDelay: '1.4s' }}>
