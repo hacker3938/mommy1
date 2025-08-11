@@ -11,7 +11,6 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
-import { googleAI } from '@genkit-ai/googleai';
 
 const PoemInputSchema = z.object({
   words: z.array(z.string()).length(5).describe('A list of exactly 5 words to inspire the poem.'),
@@ -43,6 +42,7 @@ const prompt = ai.definePrompt({
   The poem must feel cohesive and natural, not just a list of words.
   Return ONLY the poem as a single string. You must not include a title, any other text, or any markdown formatting.
   You MUST NOT return a null, empty, or invalid response. Your output must be only the poem text.
+  If you absolutely cannot generate a poem, you must return a generic love poem.
   `,
 });
 
@@ -53,7 +53,7 @@ const poemBuilderFlow = ai.defineFlow(
     outputSchema: PoemOutputSchema,
   },
   async (input) => {
-    const {output} = await prompt(input, { model: googleAI.model('gemini-1.5-flash-latest')});
+    const {output} = await prompt(input);
     return output || `A love poem about ${input.words.join(', ')}.`;
   }
 );
