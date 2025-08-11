@@ -4,7 +4,6 @@
 import { useState, useEffect } from "react";
 import { OpeningAnimation } from "@/components/mommy/OpeningAnimation";
 import { BackgroundHearts } from "@/components/mommy/AnimatedHeart";
-import { NightModeToggle } from "@/components/mommy/NightModeToggle";
 import { LoveLetter } from "@/components/mommy/LoveLetter";
 import { ObsessionGame } from "@/components/mommy/ObsessionGame";
 import { SecretHeart } from "@/components/mommy/SecretHeart";
@@ -16,7 +15,6 @@ function MainContent() {
     <div className="relative min-h-screen bg-soft-gradient transition-colors duration-500">
       <BackgroundHearts />
       <div className="relative z-10 mx-auto max-w-7xl p-4 sm:p-6 lg:p-8">
-        <NightModeToggle />
 
         <header className="my-12 text-center">
           <h1 className="animate-fade-in text-5xl font-bold text-primary drop-shadow-lg md:text-7xl">
