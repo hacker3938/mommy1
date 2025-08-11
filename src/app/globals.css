@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    --background: 318 50% 97%; /* Lighter, soft lavender-pink */
+    --background: 325 70% 96%; /* Soft, blush pink */
     --foreground: 330 40% 10%; /* Very dark, almost black plum */
     --card: 325 65% 94%; /* Gentle pink-lavender */
     --card-foreground: 330 40% 10%;
@@ -48,5 +48,5 @@
 }
 
 .bg-soft-gradient {
-  background: linear-gradient(135deg, hsl(var(--background)) 0%, hsl(var(--card)) 100%);
+  background: linear-gradient(135deg, hsl(330, 80%, 95%) 0%, hsl(290, 80%, 95%) 100%);
 }
