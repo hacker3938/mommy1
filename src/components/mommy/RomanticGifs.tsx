@@ -71,9 +71,9 @@ export function RomanticGifs() {
   return (
     <Card className="bg-card/70 backdrop-blur-sm">
       <CardHeader>
-        <CardTitle className="text-3xl md:text-5xl text-center text-primary">Our Moments</CardTitle>
+        <CardTitle className="text-3xl md:text-5xl text-center text-primary">Feel It</CardTitle>
         <CardDescription className="text-center font-body text-lg">
-          A few of our memories...
+          Some things I want you to feel...
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col items-center justify-center p-6">
