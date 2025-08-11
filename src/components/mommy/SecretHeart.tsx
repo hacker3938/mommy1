@@ -17,8 +17,10 @@ export function SecretHeart() {
   }, []);
 
   const handleClick = async () => {
-    await Tone.start();
-    player.current?.start();
+    if (player.current?.loaded) {
+      await Tone.start();
+      player.current?.start();
+    }
     toast({
       title: "Found me, Mommy? 😏",
       description: "Now come closer… I’m not done with you yet.",

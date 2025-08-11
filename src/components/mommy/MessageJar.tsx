@@ -78,7 +78,6 @@ export function MessageJar() {
   useEffect(() => {
     player.current = new Tone.Player({
       url: '/audio/cork-pop.mp3',
-      onload: () => console.log('Cork pop sound loaded'),
     }).toDestination();
     
     return () => player.current?.dispose();
