@@ -10,7 +10,6 @@ import { ObsessionGame } from "@/components/mommy/ObsessionGame";
 import { SecretHeart } from "@/components/mommy/SecretHeart";
 import { FloatingCompliments } from "@/components/mommy/FloatingCompliments";
 import { TypingMessage } from "@/components/mommy/TypingMessage";
-import { PhotoGallery } from "@/components/mommy/PhotoGallery";
 import { Music, MusicOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -68,10 +67,6 @@ function MainContent() {
             <LoveLetter />
           </div>
           
-          <div className="animate-fade-in-up" style={{ animationDelay: '0.6s' }}>
-            <PhotoGallery />
-          </div>
-
           <div className="animate-fade-in-up" style={{ animationDelay: '0.8s' }}>
             <ObsessionGame />
           </div>
