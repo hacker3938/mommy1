@@ -19,6 +19,7 @@ const KissIcon = () => (
 export function StealAKiss() {
   const [position, setPosition] = useState({ top: '50%', left: '50%' });
   const [isCaught, setIsCaught] = useState(false);
+  const [isVanished, setIsVanished] = useState(false);
   const player = useRef<Tone.Player | null>(null);
   const { toast } = useToast();
   const { addLove } = useLove();
@@ -62,9 +63,13 @@ export function StealAKiss() {
 
     // Disappear after a moment
     setTimeout(() => {
-        setIsCaught(false);
-    }, 3000);
+        setIsVanished(true);
+    }, 1000);
   };
+
+  if (isVanished) {
+    return null;
+  }
 
   return (
     <Button
