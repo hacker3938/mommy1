@@ -49,7 +49,9 @@ function MainContent() {
       if (isPlaying) {
         player.current.stop();
       } else {
-        player.current.start();
+        if (player.current.loaded) {
+          player.current.start();
+        }
       }
       setIsPlaying(!isPlaying);
     }
