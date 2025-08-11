@@ -64,7 +64,10 @@ export function ObsessionGame() {
   const player = useRef<Tone.Player | null>(null);
 
   useEffect(() => {
-    player.current = new Tone.Player("/audio/kiss.mp3").toDestination();
+    player.current = new Tone.Player({
+        url: "/audio/kiss.mp3",
+        onload: () => console.log("Kiss sound loaded"),
+    }).toDestination();
     return () => player.current?.dispose();
   }, []);
 
@@ -86,8 +89,10 @@ export function ObsessionGame() {
     const heart = hearts.find(h => h.id === id);
     if (!heart || heart.clicked) return;
     
-    await Tone.start();
-    player.current?.start();
+    if (player.current?.loaded) {
+        await Tone.start();
+        player.current?.start();
+    }
 
     setRevealedReason(reasons[id]);
     setLastClickedId(id);
