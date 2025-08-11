@@ -18,6 +18,10 @@ import { LoveProvider, useLove } from "@/context/LoveContext";
 import { VirtualHug } from "@/components/mommy/VirtualHug";
 import { StealAKiss } from "@/components/mommy/StealAKiss";
 import { PoemBuilder } from "@/components/mommy/PoemBuilder";
+import { OpenWhenLetters } from "@/components/mommy/OpenWhenLetters";
+import { NameInStars } from "@/components/mommy/NameInStars";
+import { TruthOrDare } from "@/components/mommy/TruthOrDare";
+import { LoveSoundboard } from "@/components/mommy/LoveSoundboard";
 
 function MainContentInternal() {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -74,27 +78,43 @@ function MainContentInternal() {
         </header>
 
         <main className="flex flex-col gap-16">
+          <div className="animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
+            <NameInStars />
+          </div>
+
           <div className="animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
             <LoveLetter />
           </div>
           
-          <div className="animate-fade-in-up" style={{ animationDelay: '0.8s' }}>
+          <div className="animate-fade-in-up" style={{ animationDelay: '0.6s' }}>
             <ObsessionGame />
           </div>
           
-          <div className="animate-fade-in-up" style={{ animationDelay: '1.2s' }}>
+          <div className="animate-fade-in-up" style={{ animationDelay: '0.8s' }}>
             <PoemBuilder />
           </div>
 
-          <div className="animate-fade-in-up" style={{ animationDelay: '1.4s' }}>
+          <div className="animate-fade-in-up" style={{ animationDelay: '1.0s' }}>
             <MessageJar />
           </div>
-          
+
+          <div className="animate-fade-in-up" style={{ animationDelay: '1.2s' }}>
+            <OpenWhenLetters />
+          </div>
+
+          <div className="animate-fade-in-up" style={{ animationDelay: '1.4s' }}>
+            <TruthOrDare />
+          </div>
+
           <div className="animate-fade-in-up" style={{ animationDelay: '1.6s' }}>
+            <LoveSoundboard />
+          </div>
+          
+          <div className="animate-fade-in-up" style={{ animationDelay: '1.8s' }}>
             <LoveMeter />
           </div>
 
-          <div className="animate-fade-in-up" style={{ animationDelay: '1.8s' }}>
+          <div className="animate-fade-in-up" style={{ animationDelay: '2.0s' }}>
             <VirtualHug />
           </div>
         </main>
