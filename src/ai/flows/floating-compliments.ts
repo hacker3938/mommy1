@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -53,7 +54,7 @@ const floatingComplimentsFlow = ai.defineFlow(
     outputSchema: ComplimentOutputSchema,
   },
   async () => {
-    const {output} = await prompt({});
+    const {output} = await prompt(undefined);
     return output!;
   }
 );
