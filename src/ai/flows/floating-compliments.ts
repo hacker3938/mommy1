@@ -74,7 +74,7 @@ const prompt = ai.definePrompt({
   Focus on being dynamic, romantic, flirty, and emotional.
   Do not repeat messages too often.
 
-  Return ONLY the message.`,
+  Return ONLY the message. You must not return a null or empty response.`,
 });
 
 const floatingComplimentsFlow = ai.defineFlow(
