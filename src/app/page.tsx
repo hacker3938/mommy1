@@ -6,7 +6,6 @@ import { OpeningAnimation } from "@/components/mommy/OpeningAnimation";
 import { BackgroundHearts } from "@/components/mommy/AnimatedHeart";
 import { NightModeToggle } from "@/components/mommy/NightModeToggle";
 import { LoveLetter } from "@/components/mommy/LoveLetter";
-import { Countdowns } from "@/components/mommy/Countdowns";
 import { ObsessionGame } from "@/components/mommy/ObsessionGame";
 import { SecretHeart } from "@/components/mommy/SecretHeart";
 import { FloatingCompliments } from "@/components/mommy/FloatingCompliments";
@@ -26,10 +25,7 @@ function MainContent() {
         </header>
 
         <main className="flex flex-col gap-12">
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-            <div className="animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
-              <Countdowns />
-            </div>
+          <div className="grid grid-cols-1 gap-8">
             <div className="animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
               <LoveLetter />
             </div>
