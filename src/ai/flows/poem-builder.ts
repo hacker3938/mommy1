@@ -11,6 +11,7 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import { googleAI } from '@genkit-ai/googleai';
 
 const PoemInputSchema = z.object({
   words: z.array(z.string()).length(5).describe('A list of exactly 5 words to inspire the poem.'),
@@ -52,7 +53,7 @@ const poemBuilderFlow = ai.defineFlow(
     outputSchema: PoemOutputSchema,
   },
   async (input) => {
-    const {output} = await prompt(input);
+    const {output} = await prompt(input, { model: googleAI.model('gemini-2.0-flash-preview')});
     return output || `A love poem about ${input.words.join(', ')}.`;
   }
 );
