@@ -39,6 +39,11 @@ const prompt = ai.definePrompt({
   - Because your voice could calm a storm… and start one.
   - Because I love how you make me yours with just a look.
   - Because you call me baby like you own me… and you do.
+  - What are you doing, Mommy?
+  - I'm thinking about you again...
+  - You're distracting me.
+  - Are you trying to make me fall for you more?
+  - I can't focus. It's your fault.
 
   Generate a new compliment or pick one from the examples above. Vary your responses to keep them fresh and surprising.
   Focus on being dynamic, romantic, flirty, and emotional.

@@ -12,6 +12,9 @@ import { FloatingCompliments } from "@/components/mommy/FloatingCompliments";
 import { TypingMessage } from "@/components/mommy/TypingMessage";
 import { Music, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { SpinTheHeart } from "@/components/mommy/SpinTheHeart";
+import { MessageJar } from "@/components/mommy/MessageJar";
+import { LoveMeter } from "@/components/mommy/LoveMeter";
 
 function MainContent() {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -21,7 +24,7 @@ function MainContent() {
     // Autoplay when component mounts
     const playMusic = async () => {
       await Tone.start();
-      if (player.current?.state !== 'started') {
+      if (player.current?.loaded && player.current?.state !== 'started') {
         player.current?.start();
         setIsPlaying(true);
       }
@@ -72,6 +75,19 @@ function MainContent() {
           
           <div className="animate-fade-in-up" style={{ animationDelay: '0.8s' }}>
             <ObsessionGame />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
+            <div className="animate-fade-in-up" style={{ animationDelay: '1.2s' }}>
+              <SpinTheHeart />
+            </div>
+            <div className="animate-fade-in-up" style={{ animationDelay: '1.4s' }}>
+              <MessageJar />
+            </div>
+          </div>
+          
+          <div className="animate-fade-in-up" style={{ animationDelay: '1.6s' }}>
+            <LoveMeter />
           </div>
         </main>
         
