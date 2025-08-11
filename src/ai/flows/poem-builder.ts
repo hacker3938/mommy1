@@ -41,6 +41,7 @@ const prompt = ai.definePrompt({
   The poem should be emotional and flirty, in the same tone as the rest of the application.
   The poem must feel cohesive and natural, not just a list of words.
   Return ONLY the poem as a single string. Do not include a title or any other text.
+  You must not return a null or empty response.
   `,
 });
 
