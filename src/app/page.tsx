@@ -18,12 +18,6 @@ function MainContent() {
   const player = useRef<Tone.Player | null>(null);
 
   useEffect(() => {
-    player.current = new Tone.Player({
-      url: "/audio/background-music.mp3",
-      loop: true,
-      volume: -10,
-    }).toDestination();
-    
     // Autoplay when component mounts
     const playMusic = async () => {
       await Tone.start();
@@ -32,7 +26,16 @@ function MainContent() {
         setIsPlaying(true);
       }
     };
-    playMusic();
+    
+    player.current = new Tone.Player({
+      url: "/audio/background-music.mp3",
+      loop: true,
+      volume: -10,
+      onload: () => {
+        playMusic();
+      }
+    }).toDestination();
+    
 
     return () => {
       player.current?.dispose();
