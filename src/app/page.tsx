@@ -17,6 +17,7 @@ import { LoveMeter } from "@/components/mommy/LoveMeter";
 import { LoveProvider, useLove } from "@/context/LoveContext";
 import { VirtualHug } from "@/components/mommy/VirtualHug";
 import { StealAKiss } from "@/components/mommy/StealAKiss";
+import { PoemBuilder } from "@/components/mommy/PoemBuilder";
 
 function MainContentInternal() {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -82,14 +83,18 @@ function MainContentInternal() {
           </div>
           
           <div className="animate-fade-in-up" style={{ animationDelay: '1.2s' }}>
+            <PoemBuilder />
+          </div>
+
+          <div className="animate-fade-in-up" style={{ animationDelay: '1.4s' }}>
             <MessageJar />
           </div>
           
-          <div className="animate-fade-in-up" style={{ animationDelay: '1.4s' }}>
+          <div className="animate-fade-in-up" style={{ animationDelay: '1.6s' }}>
             <LoveMeter />
           </div>
 
-          <div className="animate-fade-in-up" style={{ animationDelay: '1.6s' }}>
+          <div className="animate-fade-in-up" style={{ animationDelay: '1.8s' }}>
             <VirtualHug />
           </div>
         </main>

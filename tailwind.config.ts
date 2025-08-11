@@ -92,9 +92,9 @@ export default {
           to: { transform: 'translateY(-100px) rotate(720deg)' },
         },
         'float-subtle': {
-            '0%': { transform: 'translateY(0px) rotate(0deg) scale(1)' },
-            '50%': { transform: 'translateY(-15px) rotate(5deg) scale(1.05)' },
-            '100%': { transform: 'translateY(0px) rotate(0deg) scale(1)' },
+            '0%': { transform: 'translateY(0px) rotate(-2deg) scale(1)' },
+            '50%': { transform: 'translateY(-10px) rotate(2deg) scale(1.03)' },
+            '100%': { transform: 'translateY(0px) rotate(-2deg) scale(1)' },
         },
         'float-across': {
           from: { transform: 'translateX(-100%)' },
