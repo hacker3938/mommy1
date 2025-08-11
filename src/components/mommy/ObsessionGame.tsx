@@ -14,8 +14,8 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { Progress } from "@/components/ui/progress";
 
 const reasons = [
   "Because you make me want to be better without ever asking, Mommy.",
@@ -48,14 +48,14 @@ const reasons = [
 type HeartState = {
   id: number;
   clicked: boolean;
-  top: string;
-  left: string;
-  delay: string;
+  style: React.CSSProperties;
 };
 
 export function ObsessionGame() {
   const [hearts, setHearts] = useState<HeartState[]>([]);
   const [allClicked, setAllClicked] = useState(false);
+  const [revealedReason, setRevealedReason] = useState<string | null>(null);
+  const [lastClickedId, setLastClickedId] = useState<number | null>(null);
   const player = useRef<Tone.Player | null>(null);
 
   useEffect(() => {
@@ -67,9 +67,12 @@ export function ObsessionGame() {
     const initialHearts = reasons.map((_, i) => ({
       id: i,
       clicked: false,
-      top: `${Math.random() * 85 + 5}%`,
-      left: `${Math.random() * 90 + 5}%`,
-      delay: `${Math.random() * 0.5}s`
+      style: {
+        top: `${Math.random() * 85 + 5}%`,
+        left: `${Math.random() * 90 + 5}%`,
+        animation: `float-subtle ${Math.random() * 5 + 5}s ease-in-out infinite alternate`,
+        animationDelay: `${Math.random() * 2}s`
+      }
     }));
     setHearts(initialHearts);
   }, []);
@@ -81,48 +84,62 @@ export function ObsessionGame() {
     await Tone.start();
     player.current?.start();
 
-    const newHearts = hearts.map((h) =>
-      h.id === id ? { ...h, clicked: true } : h
-    );
-    setHearts(newHearts);
+    setRevealedReason(reasons[id]);
+    setLastClickedId(id);
 
-    if (newHearts.every((h) => h.clicked)) {
-      setTimeout(() => setAllClicked(true), 500);
-    }
+    setTimeout(() => {
+      const newHearts = hearts.map((h) =>
+        h.id === id ? { ...h, clicked: true } : h
+      );
+      setHearts(newHearts);
+
+      if (newHearts.every((h) => h.clicked)) {
+        setTimeout(() => setAllClicked(true), 1000);
+      }
+    }, 500); // Wait for animation
   };
 
+  const clickedCount = hearts.filter(h => h.clicked).length;
+  const progress = (clickedCount / reasons.length) * 100;
+
   return (
-    <Card className="bg-card/70 backdrop-blur-sm">
-      <CardHeader>
-        <CardTitle className="text-3xl md:text-5xl text-center text-primary">
+    <Card className="bg-card/70 backdrop-blur-sm overflow-hidden">
+      <CardHeader className="text-center">
+        <CardTitle className="text-3xl md:text-5xl text-primary">
           Reasons I’m Obsessed With You
         </CardTitle>
       </CardHeader>
-      <CardContent>
-        <TooltipProvider delayDuration={100}>
-          <div className="relative h-[500px] w-full max-w-4xl mx-auto p-4 overflow-hidden">
-            {hearts.map((heart, i) => (
-              <Tooltip key={heart.id}>
-                <TooltipTrigger asChild>
-                  <button
-                    onClick={() => handleClick(heart.id)}
-                    className={cn(
-                      "absolute transition-all duration-500 animate-fade-in",
-                      heart.clicked ? "opacity-0 scale-0 pointer-events-none" : "opacity-100 scale-100"
-                    )}
-                    style={{ top: heart.top, left: heart.left, animationDelay: heart.delay }}
-                    aria-label="Clickable heart"
-                  >
-                    <Heart className="w-10 h-10 text-primary/80 fill-primary/60 hover:scale-125 hover:fill-primary transition-transform duration-200" />
-                  </button>
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p className="font-body">{reasons[i]}</p>
-                </TooltipContent>
-              </Tooltip>
-            ))}
-          </div>
-        </TooltipProvider>
+      <CardContent className="flex flex-col items-center gap-6">
+        <div className="h-20 flex items-center justify-center text-center">
+            {revealedReason ? (
+                <p key={lastClickedId} className="text-2xl font-body text-card-foreground animate-fade-in text-balance">
+                    {revealedReason}
+                </p>
+            ) : (
+                <p className="text-lg font-body text-muted-foreground">Click a heart to reveal a reason...</p>
+            )}
+        </div>
+        <div className="relative h-[400px] w-full max-w-4xl mx-auto border-2 border-dashed border-primary/20 rounded-lg">
+          {hearts.map((heart) => (
+            <button
+              key={heart.id}
+              onClick={() => handleClick(heart.id)}
+              className={cn(
+                "absolute transition-all duration-500",
+                heart.clicked ? "opacity-0 scale-0 pointer-events-none" : "opacity-100 scale-100",
+                heart.id === lastClickedId && "animate-heart-pop"
+              )}
+              style={heart.style}
+              aria-label={`Reason ${heart.id + 1}`}
+            >
+              <Heart className="w-10 h-10 text-primary/80 fill-primary/60 hover:scale-125 hover:fill-primary transition-transform duration-200" />
+            </button>
+          ))}
+        </div>
+        <div className="w-full max-w-md px-4 pt-2">
+            <Progress value={progress} className="h-3 bg-primary/20" />
+            <p className="text-center text-sm text-muted-foreground mt-2">{clickedCount} / {reasons.length} reasons found</p>
+        </div>
       </CardContent>
 
       <AlertDialog open={allClicked} onOpenChange={setAllClicked}>

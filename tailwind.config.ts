@@ -1,3 +1,4 @@
+
 import type { Config } from 'tailwindcss';
 
 export default {
@@ -90,6 +91,11 @@ export default {
           from: { transform: 'translateY(100vh) rotate(0deg)' },
           to: { transform: 'translateY(-100px) rotate(720deg)' },
         },
+        'float-subtle': {
+            '0%': { transform: 'translateY(0px) rotate(0deg) scale(1)' },
+            '50%': { transform: 'translateY(-15px) rotate(5deg) scale(1.05)' },
+            '100%': { transform: 'translateY(0px) rotate(0deg) scale(1)' },
+        },
         'float-across': {
           from: { transform: 'translateX(-100%)' },
           to: { transform: 'translateX(100vw)' },
@@ -100,7 +106,7 @@ export default {
         },
         'heart-pop': {
             '0%': { transform: 'scale(1)' },
-            '50%': { transform: 'scale(1.15)' },
+            '50%': { transform: 'scale(1.25)' },
             '100%': { transform: 'scale(1)' },
         },
         'typing': {
@@ -118,9 +124,10 @@ export default {
         'fade-in': 'fade-in 1s ease-out forwards',
         'fade-in-up': 'fade-in-up 1s ease-out forwards',
         'float': 'float ease-in-out infinite',
+        'float-subtle': 'float-subtle ease-in-out infinite alternate',
         'float-across': 'float-across linear forwards',
         'glow': 'glow 2.5s ease-in-out infinite alternate',
-        'heart-pop': 'heart-pop 0.3s ease-in-out',
+        'heart-pop': 'heart-pop 0.5s ease-in-out',
         'typing': 'typing 2s steps(40, end), blink-caret .75s step-end infinite',
       },
     },
