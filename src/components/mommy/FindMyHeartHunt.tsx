@@ -16,6 +16,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { useToast } from '@/hooks/use-toast';
+import { cn } from '@/lib/utils';
 
 const hiddenHearts = [
   { id: 1, message: "Found one... you're getting warmer, Mommy.", position: "top-1/4 left-[5%]", points: 3 },
@@ -27,6 +28,7 @@ const hiddenHearts = [
 
 export function FindMyHeartHunt() {
   const [foundHearts, setFoundHearts] = useState<number[]>([]);
+  const [isComplete, setIsComplete] = useState(false);
   const [showFinalSurprise, setShowFinalSurprise] = useState(false);
   const { addLove } = useLove();
   const { toast } = useToast();
@@ -38,7 +40,7 @@ export function FindMyHeartHunt() {
   }, []);
 
   const handleHeartClick = async (heartId: number, points: number) => {
-    if (foundHearts.includes(heartId)) return;
+    if (foundHearts.includes(heartId) || isComplete) return;
 
     if (player.current?.loaded) {
       await Tone.start();
@@ -59,6 +61,7 @@ export function FindMyHeartHunt() {
     addLove(points);
 
     if (newFoundHearts.length === hiddenHearts.length) {
+      setIsComplete(true);
       setTimeout(() => setShowFinalSurprise(true), 1000);
     }
   };
@@ -71,7 +74,13 @@ export function FindMyHeartHunt() {
           variant="ghost"
           size="icon"
           onClick={() => handleHeartClick(heart.id, heart.points)}
-          className={`fixed z-20 h-12 w-12 rounded-full transition-opacity duration-500 ${heart.position} ${foundHearts.includes(heart.id) ? 'opacity-0 pointer-events-none' : 'opacity-100 animate-glow'}`}
+          className={cn(
+            'fixed z-20 h-12 w-12 rounded-full transition-opacity duration-500',
+            heart.position,
+            foundHearts.includes(heart.id) || isComplete
+              ? 'opacity-0 pointer-events-none'
+              : 'opacity-100 animate-glow'
+          )}
           aria-label={`Find secret heart ${heart.id}`}
         >
           <Heart className="h-8 w-8 text-primary/80 fill-primary/60" />
