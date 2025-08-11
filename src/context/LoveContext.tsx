@@ -7,11 +7,11 @@ import React, { createContext, useContext, useState, ReactNode } from 'react';
 // ObsessionGame: 30 hearts * 1 point = 30
 // LoveLetter: 6 pages * 2 points = 12
 // MessageJar: 1 click * 5 points = 5
-// SecretHeart: 1 click * 10 points = 10
 // StealAKiss: 1 click * 10 points = 10
 // VirtualHug: 1 click * 5 points = 5
-// Total = 72
-const TOTAL_POSSIBLE_LOVE = 72;
+// FindMyHeartHunt: 5 hearts * 3 points = 15
+// Total = 77
+const TOTAL_POSSIBLE_LOVE = 77;
 
 interface LoveContextType {
   lovePoints: number;

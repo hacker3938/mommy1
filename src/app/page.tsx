@@ -7,7 +7,7 @@ import { OpeningAnimation } from "@/components/mommy/OpeningAnimation";
 import { BackgroundHearts } from "@/components/mommy/AnimatedHeart";
 import { LoveLetter } from "@/components/mommy/LoveLetter";
 import { ObsessionGame } from "@/components/mommy/ObsessionGame";
-import { SecretHeart } from "@/components/mommy/SecretHeart";
+import { FindMyHeartHunt } from "@/components/mommy/FindMyHeartHunt";
 import { FloatingCompliments } from "@/components/mommy/FloatingCompliments";
 import { TypingMessage } from "@/components/mommy/TypingMessage";
 import { Music, VolumeX } from "lucide-react";
@@ -94,7 +94,7 @@ function MainContentInternal() {
           </div>
         </main>
         
-        <SecretHeart />
+        <FindMyHeartHunt />
         <FloatingCompliments />
         <TypingMessage />
         <StealAKiss />
