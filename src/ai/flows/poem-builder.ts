@@ -53,7 +53,7 @@ const poemBuilderFlow = ai.defineFlow(
     outputSchema: PoemOutputSchema,
   },
   async (input) => {
-    const {output} = await prompt(input, { model: googleAI.model('gemini-2.0-flash-preview')});
+    const {output} = await prompt(input, { model: googleAI.model('gemini-flash')});
     return output || `A love poem about ${input.words.join(', ')}.`;
   }
 );
