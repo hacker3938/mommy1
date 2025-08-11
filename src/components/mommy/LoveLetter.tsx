@@ -10,6 +10,9 @@ import { Heart } from "lucide-react";
 const pages = [
   "You know you’re trouble, right? The kind of trouble I want every single day, Mommy…",
   "I don’t just love you… I feel you in my heartbeat, in my late-night thoughts, in my quiet moments.",
+  "Every time I see you, it’s like the first time all over again… butterflies and all.",
+  "I was just thinking about your smile... and now I can't stop smiling myself.",
+  "You're my favorite notification.",
   "Now stop smiling at the screen, Mommy… I know you are 😈",
   "The end... for now 😘"
 ];
