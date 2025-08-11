@@ -22,6 +22,7 @@ import { OpenWhenLetters } from "@/components/mommy/OpenWhenLetters";
 import { NameInStars } from "@/components/mommy/NameInStars";
 import { TruthOrDare } from "@/components/mommy/TruthOrDare";
 import { LoveSoundboard } from "@/components/mommy/LoveSoundboard";
+import { WishingFountain } from "@/components/mommy/WishingFountain";
 
 function MainContentInternal() {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -109,12 +110,16 @@ function MainContentInternal() {
           <div className="animate-fade-in-up" style={{ animationDelay: '1.6s' }}>
             <LoveSoundboard />
           </div>
-          
+
           <div className="animate-fade-in-up" style={{ animationDelay: '1.8s' }}>
+            <WishingFountain />
+          </div>
+          
+          <div className="animate-fade-in-up" style={{ animationDelay: '2.0s' }}>
             <LoveMeter />
           </div>
 
-          <div className="animate-fade-in-up" style={{ animationDelay: '2.0s' }}>
+          <div className="animate-fade-in-up" style={{ animationDelay: '2.2s' }}>
             <VirtualHug />
           </div>
         </main>

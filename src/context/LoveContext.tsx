@@ -14,8 +14,9 @@ import React, { createContext, useContext, useState, ReactNode } from 'react';
 // OpenWhenLetters: 3 letters * 3 points = 9
 // TruthOrDare: 1 action * 5 points = 5
 // LoveSoundboard: 4 sounds * 2 points = 8
-// Total = 109
-const TOTAL_POSSIBLE_LOVE = 109;
+// WishingFountain: 1 wish * 5 points = 5
+// Total = 114
+const TOTAL_POSSIBLE_LOVE = 114;
 
 interface LoveContextType {
   lovePoints: number;
