@@ -10,13 +10,12 @@ import React, { createContext, useContext, useState, ReactNode } from 'react';
 // StealAKiss: 1 click * 10 points = 10
 // VirtualHug: 1 click * 5 points = 5
 // FindMyHeartHunt: 5 hearts * 3 points = 15
-// PoemBuilder: 1 poem * 10 points = 10
 // OpenWhenLetters: 3 letters * 3 points = 9
 // TruthOrDare: 1 action * 5 points = 5
 // LoveSoundboard: 4 sounds * 2 points = 8
 // WishingFountain: 1 wish * 5 points = 5
-// Total = 114
-const TOTAL_POSSIBLE_LOVE = 114;
+// Total = 104
+const TOTAL_POSSIBLE_LOVE = 104;
 
 interface LoveContextType {
   lovePoints: number;
