@@ -20,7 +20,6 @@ import { StealAKiss } from "@/components/mommy/StealAKiss";
 import { OpenWhenLetters } from "@/components/mommy/OpenWhenLetters";
 import { NameInStars } from "@/components/mommy/NameInStars";
 import { WishingFountain } from "@/components/mommy/WishingFountain";
-import { RomanticGifs } from "@/components/mommy/RomanticGifs";
 
 function MainContentInternal() {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -95,10 +94,6 @@ function MainContentInternal() {
 
           <div className="animate-fade-in-up" style={{ animationDelay: '1.0s' }}>
             <OpenWhenLetters />
-          </div>
-
-          <div className="animate-fade-in-up" style={{ animationDelay: '1.2s' }}>
-            <RomanticGifs />
           </div>
 
           <div className="animate-fade-in-up" style={{ animationDelay: '1.6s' }}>
