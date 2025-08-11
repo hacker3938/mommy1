@@ -2,7 +2,7 @@
 'use server';
 
 /**
- * @fileOverview A Genkit flow for saving a user's wish from the wishing fountain.
+ * @fileOverview A Genkit flow for saving a user's wish from the wishing fountain to Formspree.
  *
  * - saveWish - A function that handles saving the wish.
  * - WishInput - The input type for the saveWish function.
@@ -24,8 +24,6 @@ export async function saveWish(input: WishInput): Promise<WishOutput> {
   return wishingFountainFlow(input);
 }
 
-// In a real application, this flow would save the wish to a database (e.g., Firestore).
-// For this prototype, we will just log it to the server console.
 const wishingFountainFlow = ai.defineFlow(
   {
     name: 'wishingFountainFlow',
@@ -33,18 +31,34 @@ const wishingFountainFlow = ai.defineFlow(
     outputSchema: WishOutputSchema,
   },
   async ({ wish }) => {
-    console.log(`========================================`);
-    console.log(`💖 A new wish has been made! 💖`);
-    console.log(`Wish: "${wish}"`);
-    console.log(`Timestamp: ${new Date().toISOString()}`);
-    console.log(`========================================`);
+    const formspreeEndpoint = 'https://formspree.io/f/mzzvobvd';
 
-    // Here you would add code to save the wish to a database.
-    // Example (conceptual):
-    // await db.collection('wishes').add({
-    //   text: wish,
-    //   createdAt: new Date(),
-    // });
+    try {
+      const response = await fetch(formspreeEndpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+        body: JSON.stringify({
+          wish: wish,
+          submittedAt: new Date().toISOString(),
+        }),
+      });
+
+      if (!response.ok) {
+        const responseBody = await response.text();
+        console.error('Formspree submission failed:', response.status, responseBody);
+        throw new Error('Failed to submit wish to Formspree.');
+      }
+
+      console.log('Wish successfully submitted to Formspree.');
+
+    } catch (error) {
+      console.error('Error submitting wish to Formspree:', error);
+      // Re-throw the error to be caught by the calling component
+      throw error;
+    }
     
     return;
   }
