@@ -12,8 +12,9 @@ import React, { createContext, useContext, useState, ReactNode } from 'react';
 // FindMyHeartHunt: 5 hearts * 3 points = 15
 // OpenWhenLetters: 3 letters * 3 points = 9
 // WishingFountain: 1 wish * 5 points = 5
-// Total = 91
-const TOTAL_POSSIBLE_LOVE = 91;
+// RomanticGifs: 5 gifs * 1 point = 5
+// Total = 96
+const TOTAL_POSSIBLE_LOVE = 96;
 
 interface LoveContextType {
   lovePoints: number;
