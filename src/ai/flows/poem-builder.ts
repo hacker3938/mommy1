@@ -42,7 +42,7 @@ const prompt = ai.definePrompt({
   The poem must feel cohesive and natural, not just a list of words.
   Return ONLY the poem as a single string. You must not include a title, any other text, or any markdown formatting.
   You MUST NOT return a null, empty, or invalid response. Your output must be only the poem text.
-  If you absolutely cannot generate a poem, you must return a generic love poem.
+  If you absolutely cannot generate a poem, you must return a generic love poem about the provided words.
   `,
 });
 
@@ -54,6 +54,13 @@ const poemBuilderFlow = ai.defineFlow(
   },
   async (input) => {
     const {output} = await prompt(input);
-    return output || `A love poem about ${input.words.join(', ')}.`;
+    if (!output) {
+      return `My love for you, a whispered secret,
+A gentle touch, a flame so sweet.
+Your smile, a moonlight echo in my soul,
+With every heartbeat, you make me whole.
+This feeling is our shared destiny, forever you and me.`;
+    }
+    return output;
   }
 );
