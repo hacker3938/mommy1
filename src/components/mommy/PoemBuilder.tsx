@@ -63,20 +63,14 @@ export function PoemBuilder() {
     const handleGeneratePoem = async () => {
         if (selectedWords.length !== 5 || isLoading) return;
         setIsLoading(true);
-        try {
-            const result = await generatePoem({ words: selectedWords });
-            setPoem(result);
-            if (!builtPoem.current) {
-                addLove(10);
-                builtPoem.current = true;
-            }
-        } catch (error) {
-            console.error("Failed to generate poem:", error);
-            setPoem("My heart is too full of you to write... please try again.");
-        } finally {
-            setIsLoading(false);
-            setIsDialogOpen(true);
+        const result = await generatePoem({ words: selectedWords });
+        setPoem(result);
+        if (!builtPoem.current) {
+            addLove(10);
+            builtPoem.current = true;
         }
+        setIsLoading(false);
+        setIsDialogOpen(true);
     };
 
     return (
