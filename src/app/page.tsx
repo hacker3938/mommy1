@@ -10,7 +10,7 @@ import { ObsessionGame } from "@/components/mommy/ObsessionGame";
 import { SecretHeart } from "@/components/mommy/SecretHeart";
 import { FloatingCompliments } from "@/components/mommy/FloatingCompliments";
 import { TypingMessage } from "@/components/mommy/TypingMessage";
-import { Music, MusicOff } from "lucide-react";
+import { Music, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 function MainContent() {
@@ -83,7 +83,7 @@ function MainContent() {
             className="fixed bottom-5 right-5 z-20 h-14 w-14 rounded-full"
             aria-label={isPlaying ? "Pause music" : "Play music"}
           >
-            {isPlaying ? <Music className="h-8 w-8 text-primary/80" /> : <MusicOff className="h-8 w-8 text-primary/80" />}
+            {isPlaying ? <Music className="h-8 w-8 text-primary/80" /> : <VolumeX className="h-8 w-8 text-primary/80" />}
           </Button>
 
       </div>
